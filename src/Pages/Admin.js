@@ -24,7 +24,7 @@ const Admin = () => {
 
     const handleAdminLogin = (e) => {
     e.preventDefault();
-    axios.post('http://localhost:5000/admin/login', {
+    axios.post('https://ecommercereviewbackend.vercel.app/admin/login', {
       username: username.trim(),
       password: password.trim()
     })
@@ -47,19 +47,19 @@ const Admin = () => {
   };
 
   const fetchOrders = () => {
-    axios.get('http://localhost:5000/orders')
+    axios.get('https://ecommercereviewbackend.vercel.app/orders')
       .then((res) => { if (res.data.success) setOrders(res.data.orders); })
       .catch((err) => console.log(err));
   };
 
   const fetchProducts = () => {
-    axios.get('http://localhost:5000/products')
+    axios.get('https://ecommercereviewbackend.vercel.app/products')
       .then((res) => setProducts(res.data))
       .catch((err) => console.log(err));
   };
 
   const handleStatusChange = (orderId, newStatus) => {
-    axios.put(`http://localhost:5000/orders/${orderId}`, { status: newStatus })
+    axios.put(`https://ecommercereviewbackend.vercel.app/orders/${orderId}`, { status: newStatus })
       .then((res) => {
         if (res.data.success) {
           alert(`Order ${orderId} updated to "${newStatus}"`);
@@ -71,7 +71,7 @@ const Admin = () => {
 
   const handleDeleteProduct = (id) => {
     if (window.confirm('Delete this product?')) {
-      axios.delete(`http://localhost:5000/products/${id}`)
+      axios.delete(`https://ecommercereviewbackend.vercel.app/products/${id}`)
         .then((res) => {
           if (res.data.success) {
             alert(res.data.message);

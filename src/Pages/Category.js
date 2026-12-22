@@ -28,7 +28,7 @@ const Category = ({ addToCart }) => {
   useEffect(() => {
     setLoading(true);
     axios
-      .get('http://localhost:5000/products')
+      .get('http://https://ecommercereviewbackend.vercel.app//products')
       .then((res) => {
         setAllProducts(res.data);
         setLoading(false);

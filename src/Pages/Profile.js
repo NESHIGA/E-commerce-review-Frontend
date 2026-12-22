@@ -32,7 +32,7 @@ const Profile = ({ user, setUser }) => {
     }
 
     if (isRegister) {
-      axios.post('http://localhost:5000/register', {
+      axios.post('http://https://ecommercereviewbackend.vercel.app//register', {
         name: name.trim(),
         email: email.trim(),
         password: password.trim()
@@ -48,7 +48,7 @@ const Profile = ({ user, setUser }) => {
         })
         .catch(() => setError('Server error. Make sure backend is running.'));
     } else {
-      axios.post('http://localhost:5000/login', {
+      axios.post('http://https://ecommercereviewbackend.vercel.app//login', {
         email: email.trim(),
         password: password.trim()
       })
@@ -75,7 +75,7 @@ const Profile = ({ user, setUser }) => {
       return;
     }
 
-    axios.post('http://localhost:5000/admin/login', {
+    axios.post('http://https://ecommercereviewbackend.vercel.app//admin/login', {
       username: adminUser.trim(),
       password: adminPass.trim()
     })
