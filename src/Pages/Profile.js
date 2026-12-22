@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
 const Profile = ({ user, setUser }) => {
-  const [loginRole, setLoginRole] = useState('user'); // 'user' or 'admin'
+  const [loginRole, setLoginRole] = useState('user'); 
   const [isRegister, setIsRegister] = useState(false);
 
   // User States

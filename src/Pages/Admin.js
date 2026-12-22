@@ -37,7 +37,10 @@ const Admin = () => {
           setLoginError(res.data.message);
         }
       })
-      .catch(() => setLoginError('Server error. Make sure backend is running.'));
+.catch((err) => {
+  console.error("Login Error Details:", err);
+  setLoginError(err.response?.data?.message || err.message || 'Server error');
+});
   };
 
 
