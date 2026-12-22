@@ -51,7 +51,7 @@ const Home = ({ addToCart, wishlist = [], toggleWishlist }) => {
 
   const HERO_BOY_IMAGE ='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdAc0h_QTmbQ1BuXT2SjI3_hC8jfRxzzl7Z7tC7--imi9ynyj82f9JNUVC&s=10'
   useEffect(() => {
-    axios.get('http://https://ecommercereviewbackend.vercel.app//products')
+    axios.get('https://ecommercereviewbackend.vercel.app/products')
       .then((res) => setFeaturedProducts(res.data.slice(0, 8)))
       .catch((error) => console.error('Error fetching featured products:', error));
   }, []);
@@ -232,7 +232,7 @@ export default Home;
 //   useEffect(() => {
 //     const fetchProducts = async () => {
 //       try {
-//         const res = await axios.get('http://https://ecommercereviewbackend.vercel.app//products');
+//         const res = await axios.get('https://ecommercereviewbackend.vercel.app/products');
 //         setFeaturedProducts(res.data.slice(0, 8));
 //       } catch (error) {
 //         console.error('Error fetching featured products:', error);
