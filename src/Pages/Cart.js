@@ -46,7 +46,7 @@ const Cart = ({ cart, setCart }) => {
     };
 
     // Backend-la order-a save panrom
-    axios.post('https://ecommercereviewbackend.vercel.app/addOrders', orderData)
+    axios.post('https://ecommerce-review-backend.vercel.app/addOrders', orderData)
       .then((res) => {
         if (res.data.success) {
           const generatedId = res.data.order.orderId;
