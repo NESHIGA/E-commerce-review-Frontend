@@ -29,7 +29,7 @@ const AddProduct = () => {
         ratingUsers: Number(product.ratingUsers) || 0
       };
 
-      const res = await axios.post('https://ecommerce-review-backend.vercel.app/addProducts', payload);
+      const res = await axios.post('https://ecommerce-review-backend.onrender.com/addProducts', payload);
 
       if (res.data.success) {
         alert('Product Added Successfully!');

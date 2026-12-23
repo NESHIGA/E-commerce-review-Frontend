@@ -17,7 +17,7 @@ const OrderTracking = () => {
     setError('');
     setOrderData(null);
 
-    axios.get(`https://ecommerce-review-backend.vercel.app/orders/${idToTrack.trim().toUpperCase()}`)
+    axios.get(`https://ecommerce-review-backend.onrender.com/orders/${idToTrack.trim().toUpperCase()}`)
       .then((res) => {
         if (res.data.success) {
           setOrderData(res.data.order);

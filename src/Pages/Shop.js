@@ -42,7 +42,7 @@ const Shop = ({ addToCart, wishlist = [], toggleWishlist }) => {
   useEffect(() => {
     setLoading(true);
     axios
-      .get('https://ecommerce-review-backend.vercel.app/products')
+      .get('https://ecommerce-review-backend.onrender.com/products')
       .then((res) => {
         setProducts(res.data);
         setLoading(false);
@@ -56,7 +56,7 @@ const Shop = ({ addToCart, wishlist = [], toggleWishlist }) => {
   const handleDeleteProduct = (id) => {
     if (!window.confirm('Are you sure you want to delete this product?')) return;
     axios
-      .delete(`https://ecommerce-review-backend.vercel.app/products/${id}`)
+      .delete(`https://ecommerce-review-backend.onrender.com/products/${id}`)
       .then(() => {
         setProducts((prev) => prev.filter((item) => item._id !== id));
       })

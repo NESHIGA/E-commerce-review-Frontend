@@ -24,7 +24,7 @@ const Admin = () => {
 
     const handleAdminLogin = (e) => {
     e.preventDefault();
-    axios.post('https://ecommerce-review-backend.vercel.app/admin/login', {
+    axios.post('https://ecommerce-review-backend.onrender.com/admin/login', {
       username: username.trim(),
       password: password.trim()
     })
@@ -50,19 +50,19 @@ const Admin = () => {
   };
 
   const fetchOrders = () => {
-    axios.get('https://ecommerce-review-backend.vercel.app/orders')
+    axios.get('https://ecommerce-review-backend.onrender.com/orders')
       .then((res) => { if (res.data.success) setOrders(res.data.orders); })
       .catch((err) => console.log(err));
   };
 
   const fetchProducts = () => {
-    axios.get('https://ecommerce-review-backend.vercel.app/products')
+    axios.get('https://ecommerce-review-backend.onrender.com/products')
       .then((res) => setProducts(res.data))
       .catch((err) => console.log(err));
   };
 
   const handleStatusChange = (orderId, newStatus) => {
-    axios.put(`https://ecommerce-review-backend.vercel.app/orders/${orderId}`, { status: newStatus })
+    axios.put(`https://ecommerce-review-backend.onrender.com/orders/${orderId}`, { status: newStatus })
       .then((res) => {
         if (res.data.success) {
           alert(`Order ${orderId} updated to "${newStatus}"`);
@@ -74,7 +74,7 @@ const Admin = () => {
 
   const handleDeleteProduct = (id) => {
     if (window.confirm('Delete this product?')) {
-      axios.delete(`https://ecommerce-review-backend.vercel.app/products/${id}`)
+      axios.delete(`https://ecommerce-review-backend.onrender.com/products/${id}`)
         .then((res) => {
           if (res.data.success) {
             alert(res.data.message);
